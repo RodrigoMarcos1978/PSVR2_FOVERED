@@ -1,8 +1,8 @@
 # PSVR2 FOVERED Helper
 
-Helper para Windows criado para facilitar a configuração e o gerenciamento do **PlayStation VR2 no PC**, reunindo em uma única interface recursos relacionados ao **PSVR2 Toolkit, Eye Tracking, Dynamic Foveated Rendering, PimaxMagic4All, drivers da Sony e ferramentas experimentais de firmware**.
+Helper para Windows criado para facilitar a configuração e o gerenciamento do **PlayStation VR2 no PC**, reunindo em uma única interface recursos relacionados ao **PSVR2 Toolkit, Eye Tracking, Dynamic Foveated Rendering, PimaxMagic4All, drivers da Sony e ferramentas experimentais de firmware**. // A Windows helper created to make it easier to set up and manage **PlayStation VR2 on PC**, bringing together in a single interface features related to **PSVR2 Toolkit, Eye Tracking, Dynamic Foveated Rendering, PimaxMagic4All, Sony drivers, and experimental firmware tools**.
 
-> Este projeto é independente e não possui vínculo oficial com Sony, PlayStation, Valve, Pimax ou com os desenvolvedores dos projetos utilizados.
+> Este projeto é independente e não possui vínculo oficial com Sony, PlayStation, Valve, Pimax ou com os desenvolvedores dos projetos utilizados. // This project is independent and is not officially affiliated with Sony, PlayStation, Valve, Pimax, or the developers of the projects used.
 
 ---
 
@@ -223,3 +223,225 @@ Requer Python 3.10 ou superior.
 
 ```bash
 python PSVR2_FOVERED.py
+```
+
+---
+
+# 🇺🇸 English
+
+## About the project
+
+**PSVR2 FOVERED Helper** was created to simplify several steps required to use advanced PSVR2 features on PC.
+
+Instead of manually installing, updating, and configuring different tools, the Helper centralizes much of this process in a single interface.
+
+The program can detect installed components, manage PSVR2 Toolkit versions, configure Eye Tracking and Dynamic Foveated Rendering features, restore the original Sony driver, and assist with experimental procedures related to the headset's firmware.
+
+---
+
+## Key features
+
+### PSVR2 Toolkit
+
+- Install the recommended version of PSVR2 Toolkit.
+- Install the Beta/Experimental version.
+- Identify the currently installed version.
+- The button for the already-installed version is automatically disabled.
+- Automatic backup of the original Sony driver.
+- Safe restoration of the original driver.
+- Validation of installed files via hash.
+- Detection of new releases incompatible with the current Helper version.
+
+---
+
+### Eye Tracking
+
+Allows installing and running the tools needed to configure **PSVR2 Eye Tracking**.
+
+In the Beta/Experimental version of PSVR2 Toolkit, the Helper also provides the configuration utility for:
+
+- Eye Tracking
+- Play area
+- Required PSVR2 Toolkit settings
+
+---
+
+### Dynamic Foveated Rendering
+
+Integration with **PimaxMagic4All** to use Dynamic Foveated Rendering through PSVR2 Eye Tracking.
+
+Available features:
+
+- Install PimaxMagic4All.
+- Automatic update when needed.
+- Manual start of DFR.
+- Automatic start in compatible games.
+- Detection of compatible GPU.
+- Verification of operation through PimaxMagic4All logs.
+- Initial automatic configuration in Balanced mode.
+- Safe restoration of runtime files modified by PimaxMagic4All.
+
+---
+
+### Original Sony driver
+
+The Helper keeps a backup copy of the original driver:
+
+`driver_playstation_vr2_orig.dll`
+
+This allows switching between **PSVR2 Toolkit** and the **original Sony driver** without needing to completely reinstall the PlayStation VR2 App.
+
+Before any change, the backup is validated to reduce the risk of losing the original driver.
+
+---
+
+### PSVR2 detection
+
+The program automatically detects whether the headset is connected to the computer.
+
+The PSVR2 must be:
+
+- connected to the PC;
+- powered on via the button located on the bottom of the headset;
+- connected directly to a suitable USB port.
+
+---
+
+## Firmware verification
+
+The Helper can automatically query:
+
+- current firmware version;
+- Recovery version;
+- Commit Hash;
+- PCB ID.
+
+The query uses **PSVR2Updater** in a separate process to avoid blocking files used by PSVR2 Toolkit.
+
+If the headset is connected but the firmware version cannot be identified, the Helper will guide the user to:
+
+1. Open the **official Sony PlayStation VR2 App via Steam**.
+2. Complete the initial setup.
+3. Close the PlayStation VR2 App and SteamVR.
+4. Try the firmware verification again.
+
+This first setup is important for the required PSVR2 drivers to be properly initialized in Windows.
+
+---
+
+## Firmware 6.00 — Experimental
+
+The experimental version of PSVR2 Toolkit may require **firmware 6.00**.
+
+The Helper has an assisted flow to:
+
+- check the current firmware;
+- check the Recovery Version;
+- download firmware 6.00;
+- validate file integrity;
+- prepare the headset in Recovery Mode when needed;
+- perform the flashing;
+- monitor the transfer progress;
+- verify the firmware again after the process.
+
+If the firmware is above or below 6.00, the program will indicate:
+
+> Firmware 6.00 needs to be flashed.
+
+### Implemented protections
+
+During flashing, the Helper:
+
+- closes SteamVR and PlayStation VR2 App;
+- confirms that the processes have been terminated;
+- prevents accidental closing of the Helper;
+- prevents a second instance of the program from terminating a session that is performing a firmware operation;
+- keeps Windows active during the transfer;
+- tracks the number of bytes sent;
+- detects transfer errors;
+- does not retry automatically after a failure;
+- verifies whether firmware 6.00 was actually applied after the headset restarts.
+
+---
+
+## Recovery Mode
+
+When needed, the Helper automatically runs the Recovery Mode flow using `vr2jb`.
+
+During this step, you may need to follow the instructions presented by the tool and physically disconnect/reconnect the headset.
+
+The Helper only continues to the flashing when it can confirm the expected state.
+
+---
+
+## Jailbreak
+
+The Helper also offers integration with `vr2jb` to apply the jailbreak needed for some experimental features.
+
+### Important
+
+The jailbreak is currently **non-persistent**.
+
+This means it may need to be applied again after completely powering off or restarting the headset.
+
+---
+
+## Single instance
+
+PSVR2 FOVERED was developed to work with only one active instance.
+
+If the program is opened again:
+
+- the previous session is terminated;
+- the new session takes over control.
+
+This works for both:
+
+`PSVR2_FOVERED.exe`
+
+and:
+
+`python PSVR2_FOVERED.py`
+
+Other programs or Python scripts are not terminated.
+
+If the previous session is performing a firmware operation, it **will not be terminated for safety**.
+
+---
+
+## Requirements
+
+- Windows 10 or Windows 11 64-bit
+- Steam
+- SteamVR
+- PlayStation VR2 App
+- Official PSVR2 adapter for PC
+- Compatible USB port
+- Visual C++ Redistributable x64
+- GPU compatible with the features used
+
+For Dynamic Foveated Rendering through PimaxMagic4All, a compatible NVIDIA GPU may be required.
+
+---
+
+## Installation
+
+### Executable version
+
+Download the file provided in the **Releases** section:
+
+`PSVR2_FOVERED.exe`
+
+Run it normally.
+
+The Helper does not need to be installed on Windows.
+
+---
+
+### Running via Python
+
+Requires Python 3.10 or later.
+
+```bash
+python PSVR2_FOVERED.py
+```
